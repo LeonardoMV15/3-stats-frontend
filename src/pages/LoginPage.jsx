@@ -17,7 +17,7 @@ function LoginPage(){
             <div>
                 <p>Login into your account and check yours results </p>
                 <button>Login</button>
-                <p>Dont have an account? <Link to={"/login"}>Signup</Link></p>
+                <p>Dont have an account? <Link to={"/signup"}>Signup</Link></p>
             </div>
         </div>
     )
