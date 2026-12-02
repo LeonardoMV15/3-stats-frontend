@@ -1,21 +1,18 @@
 
 import { Link } from "react-router-dom";
+import "../style/NavBar.css";
 
 
-function navBar (){
+function NavBar (){
    return(
-    <nav>
-        <h1>5v5</h1>
-        <Link to="/login">
-        <button>Log In</button>
-        </Link>
-
-        <Link to="/signup">
-        <button>Sign up</button>
-        </Link>
-
+    <nav className="top-nav">
+        <Link className="top-nav__brand" to="/">5v5</Link>
+        <div className="top-nav__actions">
+            <Link className="top-nav__link" to="/login">Log In</Link>
+            <Link className="top-nav__button" to="/signup">Sign up</Link>
+        </div>
     </nav>
    )
 }
 
-export default navBar
+export default NavBar

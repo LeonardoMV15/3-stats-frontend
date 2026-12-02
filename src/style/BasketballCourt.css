@@ -1,0 +1,41 @@
+.basketball-court {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+}
+
+.court-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.spot-button {
+  position: absolute;
+
+  width: 2.5rem;
+  height: 2.5rem;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+  border: 1px solid #71815b;
+
+  background-color: #f4f6e8;
+  color: #191e1a;
+
+  font-size: 0.875rem;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.spot-button:hover {
+  background-color: #e4e9d7;
+}
+
+.spot-button.active {
+  background-color: #ff7540;
+  border-color: #ff7540;
+}

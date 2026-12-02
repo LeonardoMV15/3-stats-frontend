@@ -24,7 +24,7 @@ function CircularPercentage({ percentage }) {
       <RadialBar
         dataKey="value"
         fill="#ff7540"
-        background={{ fill: "#343b35" }}
+        background={{ fill: "white" }}
         cornerRadius={10}
       />
 
@@ -33,7 +33,7 @@ function CircularPercentage({ percentage }) {
         y="50%"
         textAnchor="middle"
         dominantBaseline="middle"
-        fill="black"
+        fill="white"
         fontSize={25}
       >
         {percentage}%

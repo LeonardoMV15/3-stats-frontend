@@ -2,6 +2,7 @@
 import WorkoutCard from "../components/WorkoutCard"
 import axios from "axios";
 import { useEffect, useState } from "react";
+import "../style/WorkoutSessions.css"
 
 
 
@@ -29,10 +30,14 @@ function WorkoutSessions (){
 
 useEffect(() =>{
 
+const token = localStorage.getItem("authToken");
 
     axios
-    .get(  `${import.meta.env.VITE_API_URL}/api/workouts/`,
-    )
+   .get(`${import.meta.env.VITE_API_URL}/api/workouts/all`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+})
     
     .then((response) =>{
      setWorkoutData(response.data)
@@ -53,7 +58,7 @@ const handleSubmit = async (e) => {
     title,
     description,
     duration: Number(duration),
-    totalShots: Number(totalShots),
+    shoutsCount: Number(totalShots),
     madeShots: Number(madeShots),
   };
   const token = localStorage.getItem("authToken");
@@ -89,37 +94,38 @@ if (!token) {
 
 
     return(
-         <div>
-            <h1>Your workout space</h1>
-            <p>ultimo entrenamiento</p>
+         <div className="workouts-page">
+            <header className="page-heading">
+              <p>Training log</p>
+              <h1>Your workout space</h1>
+              <span>Keep track of your sessions and shooting practice.</span>
+            </header>
 
+            <form className="workouts-form" onSubmit={handleSubmit}>
+              <h2>Add a workout</h2>
+              <label htmlFor="workout-title">Title</label>
+              <input id="workout-title" value={title} onChange={handleTitle} required />
 
-           <form onSubmit={handleSubmit}>
-  <label>title</label>
-  <input value={title} onChange={handleTitle} required />
+              <label htmlFor="workout-description">Description</label>
+              <input id="workout-description" value={description} onChange={handleDescription} required />
 
-  <label>description</label>
-  <input value={description} onChange={handleDescription} required />
+              <label htmlFor="workout-duration">Duration</label>
+              <input id="workout-duration" type="number" value={duration} onChange={handleDuration} required />
 
-  <label>duration</label>
-  <input type="number" value={duration} onChange={handleDuration} required />
+              <label htmlFor="workout-total-shots">Total shots</label>
+              <input id="workout-total-shots" type="number" value={totalShots} onChange={handleTotalShots} required />
 
-  <label>totalShots</label>
-  <input type="number" value={totalShots} onChange={handleTotalShots} required />
+              <label htmlFor="workout-made-shots">Made shots</label>
+              <input id="workout-made-shots" type="number" value={madeShots} onChange={handleMadeShots} required />
 
-  <label>madeShots</label>
-  <input type="number" value={madeShots} onChange={handleMadeShots} required />
+              <button type="submit">Add workout</button>
+            </form>
 
-  <button type="submit">add</button>
-</form>
-
-            {workoutData && workoutData.map((workout,index)=>(
- <WorkoutCard workout={workout} index={index}  key={workout.id}/>
-            ))}
-           
-
-
-
+            <section className="workouts-list" aria-label="Workout sessions">
+              {workoutData && workoutData.map((workout,index)=>(
+                <WorkoutCard workout={workout} index={index} key={workout.id}/>
+              ))}
+            </section>
         </div>
     )
 }

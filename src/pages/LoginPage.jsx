@@ -2,6 +2,7 @@ import { useState, useContext } from "react";
 import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/auth.context";
+import "../style/LoginPage.css";
 
 
 
@@ -28,7 +29,7 @@ const [email, setEmail] = useState("");
 
         storeToken(response.data.authToken);
         authenticateUser();
-        navigate("/");
+        navigate("/progress");
       })
       .catch((error) => {
         console.log(error)
@@ -36,22 +37,19 @@ const [email, setEmail] = useState("");
   };
 
     return(
-        <div>
-            <div>
-            <h1> Login into your account</h1>
-            </div>
+        <div className="auth-page">
+            <header className="auth-page__intro">
+              <p>Welcome back</p>
+              <h1>Login into your account</h1>
+              <span>Sign in to check your results and progress.</span>
+            </header>
            <form
         onSubmit={handleLoginSubmit}
-        className="grid grid-cols-1 gap-4 overflow-y-auto mt-12 px-4"
+        className="auth-form"
       >
-        <h3 className="text-2xl font-semibold text-gray-700 mb-6 sticky left-0">
-          Login
-        </h3>
+        <h2>Login</h2>
 
-        <label
-          htmlFor="email"
-          className="text-gray-600 text-left ml-1 -mb-2 text-l font-bold"
-        >
+        <label htmlFor="email">
           Email
         </label>
         <input
@@ -60,14 +58,11 @@ const [email, setEmail] = useState("");
           id="email"
           value={email}
           onChange={handleEmail}
-          className="border rounded p-2 w-full mb-6"
+          className="auth-form__input"
           autoComplete="off"
         />
 
-        <label
-          htmlFor="password"
-          className="text-gray-600 text-left ml-1 -mb-2 text-l font-bold"
-        >
+        <label htmlFor="password">
           Password
         </label>
         <input
@@ -76,22 +71,20 @@ const [email, setEmail] = useState("");
           id="password"
           value={password}
           onChange={handlePassword}
-          className="border rounded p-2 w-full mb-6"
+          className="auth-form__input"
           autoComplete="off"
         />
 
         <button
           type="submit"
-          className="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mt-4 transition duration-150 ease-in-out"
+          className="auth-form__submit"
         >
           Log In
         </button>
       </form>
 
-            <div>
-                <p>Login into your account and check yours results </p>
-                <button>Login</button>
-                <p>Dont have an account? <Link to={"/signup"}>Signup</Link></p>
+            <div className="auth-page__footer">
+                <p>Don't have an account? <Link to={"/signup"}>Sign up</Link></p>
             </div>
         </div>
     )

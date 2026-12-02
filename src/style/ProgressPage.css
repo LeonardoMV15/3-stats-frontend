@@ -1,0 +1,39 @@
+.progress-page {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.page-heading {
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+
+.page-heading p {
+  margin: 0 0 0.5rem;
+  color: var(--accent-hover);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.page-heading h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+.progress-page > *:not(.page-heading) {
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+}
+
+@media (max-width: 650px) {
+  .progress-page {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,25 +1,39 @@
 
 import { Link } from "react-router-dom";
+import "../style/SideNavBar.css";
+import { useContext } from "react";
+import { useNavigate } from "react-router-dom";
+import { AuthContext } from "../context/auth.context";
 
-function sideNavBar (){
+function SideNavBar() {
+  const { isLoggedIn, logOutUser } = useContext(AuthContext);
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logOutUser();
+    navigate("/login", { replace: true });
+  };
 
     return(
-        <div>
-
-        <div>
-            <h1>5v5</h1>
-            <Link to="/">Home</Link>
-            <Link to="/progress">Progress Panel</Link>
-            <Link to="/leaderboard">LeaderBoard</Link>
-            <Link to="/workoutsessions">Workouts</Link>
-            <Link to="/soccial-media">Posts</Link>
-            
-
-        </div>
-        <div><h2>profile</h2></div>
-        </div>
+        <aside className="side-nav">
+            <Link className="side-nav__brand" >5v5</Link>
+            <nav className="side-nav__links" aria-label="Main navigation">
+                <Link to="/progress">Progress Panel</Link>
+                <Link to="/leaderboard">Leaderboard</Link>
+                <Link to="/workoutsessions">Workouts</Link>
+                <Link to="/social-media">Posts</Link>
+            </nav>
+            <div className="side-nav__profile">
+                <h2>Profile</h2>
+                   {isLoggedIn && (
+        <button type="button" onClick={handleLogout}>
+          Logout
+        </button>
+      )}
+            </div>
+        </aside>
         
     )
 }
 
-export default sideNavBar
+export default SideNavBar

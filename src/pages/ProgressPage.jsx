@@ -1,8 +1,33 @@
 import CircularPercentage from "../components/CircularPercentage"
 import HorizontalPercentage from "../components/HorizontalPercentage"
 import LinearPercentage from "../components/LinearPercentage"
+import "../style/ProgressPage.css"
+import { useEffect, useState } from "react";
+import axios from "axios";
+
 
 function ProgressPage(){
+
+    const [workoutData,setWorkoutData] = useState([])
+
+    useEffect(() =>{
+
+
+    axios
+    .get(  `${import.meta.env.VITE_API_URL}/api/workouts/`,
+    )
+    
+    .then((response) =>{
+     setWorkoutData(response.data)
+
+      return setWorkoutData
+
+    })
+    .catch((error)=>{
+        console.log(error)
+    })
+
+},[]);
 
     const spots = [
   { name: "Left Corner", percentage: 60 },
@@ -12,17 +37,31 @@ function ProgressPage(){
   { name: "Right Corner", percentage: 65 }
 ];
 
-const sessions = [
-  { date: "14 May", percentage: 42 },
-  { date: "16 May", percentage: 46 },
-  { date: "18 May", percentage: 45 },
-  { date: "20 May", percentage: 52 },
-  { date: "22 May", percentage: 55 },
-  { date: "24 May", percentage: 60 }
-];
+const sessions = [...workoutData]
+  .filter((workout) => workout.createdAt)
+  .sort(
+    (a, b) => new Date(a.createdAt) - new Date(b.createdAt)
+  )
+  .slice(-5)
+  .map((workout) => ({
+    date: new Date(workout.createdAt).toLocaleDateString("es-ES", {
+      day: "2-digit",
+      month: "short",
+    }),
+    percentage: Number(workout.shoutsCount) > 0
+      ? Math.round(
+          (Number(workout.madeShots) / Number(workout.shoutsCount)) * 100
+        )
+      : 0,
+  }));
+
 
     return(
-        <div>
+        <div >
+            <header className="page-heading">
+                <p>Training overview</p>
+                <h1>Your progress</h1>
+            </header>
             
 <CircularPercentage percentage={60} />
 <HorizontalPercentage data= {spots} />

@@ -1,0 +1,19 @@
+ .app-shell {
+  min-height: 100vh;
+}
+
+.app-content {
+  width: min(calc(100% - 264px - 3rem), 1200px);
+  min-height: 100vh;
+  margin-left: 264px;
+  padding: 2rem 0;
+}
+
+@media (max-width: 760px) {
+  .app-content {
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 1.5rem 1rem 2rem;
+  }
+} 

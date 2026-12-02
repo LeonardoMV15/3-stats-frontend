@@ -1,0 +1,80 @@
+.workouts-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.8fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.workouts-page > .page-heading {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+.workouts-page > .page-heading span {
+  display: inline-block;
+  margin-top: 0.5rem;
+  color: var(--text-muted);
+}
+
+.workouts-form {
+  display: grid;
+  gap: 0.65rem;
+  padding: 1.5rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+}
+
+.workouts-form h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+}
+
+.workouts-form label {
+  margin-top: 0.35rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.workouts-form input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 8px;
+  background: #fff;
+  color: black;
+}
+
+.workouts-form input:focus {
+  border-color: var(--accent);
+  outline: 2px solid rgb(255 117 64 / 20%);
+}
+
+.workouts-form button {
+  margin-top: 0.6rem;
+  padding: 0.8rem 1rem;
+  border: 0;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  transition: background-color 150ms ease;
+}
+
+.workouts-form button:hover {
+  background: var(--accent-hover);
+}
+
+.workouts-list {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (max-width: 760px) {
+  .workouts-page {
+    grid-template-columns: 1fr;
+  }
+}

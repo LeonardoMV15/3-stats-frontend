@@ -17,13 +17,15 @@ function LinearPercentage({data}){
 
         <CartesianGrid
           vertical={false}
-          stroke="#343b35"
+          stroke="white"
         />
 
         <XAxis
           dataKey="date"
           axisLine={false}
           tickLine={false}
+            tick={{ fill: "white" }}
+
         />
 
         <YAxis
@@ -31,6 +33,8 @@ function LinearPercentage({data}){
           tickFormatter={(value) => `${value}%`}
           axisLine={false}
           tickLine={false}
+            tick={{ fill: "white" }}
+
         />
 
         <Tooltip />

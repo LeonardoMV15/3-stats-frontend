@@ -2,6 +2,7 @@
 import LeaderBoardCard from "../components/LeaderboardCard"
 import axios from "axios";
 import { useEffect, useState } from "react";
+import "../style/Leaderboard.css"
 
 
 function LeaderBoard (){
@@ -28,14 +29,17 @@ useEffect(()=>{
 
 
     return(
-        <div>
-{leaderList && leaderList.map((leaderList,index)=>(
- <LeaderBoardCard user={leaderList} index={index}  key={leaderList.id}/>
-            ))}
-
-            
-            
-       
+        <div className="leaderboard-page">
+            <header className="page-heading">
+                <p>Community</p>
+                <h1>Leaderboard</h1>
+                <span>Top players in the training community.</span>
+            </header>
+            <ol className="leaderboard-list">
+                {leaderList && leaderList.map((leader,index)=>(
+                    <LeaderBoardCard user={leader} index={index} key={leader.id}/>
+                ))}
+            </ol>
         </div>
     )
 }

@@ -1,6 +1,7 @@
 import {  useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
+import "../style/SignupPage.css";
 
 
 
@@ -33,24 +34,21 @@ console.log(error)      });
   };
 
   return (
-    <div>
-      <div>
-        <h3>Start your story</h3>
-        <h1>Create ypur account</h1>
-        <h3>sign up</h3>
-      </div>
+    <div className="auth-page">
+      <header className="auth-page__intro">
+        <p>Start your story</p>
+        <h1>Create your account</h1>
+        <span>Save your results and follow your improvement.</span>
+      </header>
       <form
         onSubmit={handleSignupSubmit}
-        className="grid grid-cols-1 gap-4 overflow-y-auto mt-12 px-4"
+        className="auth-form"
       >
-        <h3 className="text-2xl font-semibold text-gray-700 mb-6 sticky left-0">
+        <h2>
           Sign Up
-        </h3>
+        </h2>
 
-        <label
-          htmlFor="email"
-          className="text-gray-600 text-left ml-1 -mb-2 text-l font-bold"
-        >
+        <label htmlFor="email">
           Email
         </label>
         <input
@@ -59,14 +57,11 @@ console.log(error)      });
           id="email"
           value={email}
           onChange={handleEmail}
-          className="border rounded p-2 w-full mb-6"
+          className="auth-form__input"
           autoComplete="off"
         />
 
-        <label
-          htmlFor="password"
-          className="text-gray-600 text-left ml-1 -mb-2 text-l font-bold"
-        >
+        <label htmlFor="password">
           Password
         </label>
         <input
@@ -75,14 +70,11 @@ console.log(error)      });
           id="password"
           value={password}
           onChange={handlePassword}
-          className="border rounded p-2 w-full mb-6"
+          className="auth-form__input"
           autoComplete="off"
         />
 
-        <label
-          htmlFor="name"
-          className="text-gray-600 text-left ml-1 -mb-2 text-l font-bold"
-        >
+        <label htmlFor="name">
           Name
         </label>
         <input
@@ -91,20 +83,18 @@ console.log(error)      });
           id="name"
           value={username}
           onChange={handleUsername}
-          className="border rounded p-2 w-full mb-6"
+          className="auth-form__input"
           autoComplete="off"
         />
 
         <button
           type="submit"
-          className="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded mt-4 transition duration-150 ease-in-out"
+          className="auth-form__submit"
         >
           Create Account
         </button>
       </form>
-      <div>
-        <p>create an account to store your results and see your improvement</p>
-        <button>Sign up</button>
+      <div className="auth-page__footer">
         <p>
           Already have an account? <Link to={"/login"}>Login</Link>
         </p>

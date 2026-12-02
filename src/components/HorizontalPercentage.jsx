@@ -18,6 +18,8 @@ function SpotsPorcentage ({data}){
           type="number"
           domain={[0, 100]}
           hide
+            tick={{ fill: "white" }}
+
         />
 
         <YAxis
@@ -26,6 +28,8 @@ function SpotsPorcentage ({data}){
           width={130}
           axisLine={false}
           tickLine={false}
+            tick={{ fill: "white" }}
+
         />
 
         <Tooltip />
@@ -33,7 +37,7 @@ function SpotsPorcentage ({data}){
         <Bar
           dataKey="percentage"
           fill="#ff7540"
-          background={{ fill: "#343b35" }}
+          background={{ fill: "white" }}
           radius={5}
           barSize={6}
         />

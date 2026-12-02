@@ -1,0 +1,28 @@
+.forum-page {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.forum-page .page-heading span {
+  display: inline-block;
+  margin-top: 0.5rem;
+  color: var(--text-muted);
+}
+
+.forum-empty {
+  padding: 1.5rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+}
+
+.forum-empty h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.forum-empty p {
+  margin: 0;
+  color: var(--text-muted);
+}
