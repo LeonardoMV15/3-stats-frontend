@@ -1,62 +1,97 @@
-import { createContext, useEffect, useState } from "react";
+import React, { useState, useEffect } from "react";
+import axios from "axios";
 
-const AuthContext = createContext()
+const API_URL = import.meta.env.VITE_API_URL;
+
+const AuthContext = React.createContext();
 
 function AuthWrapper(props) {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [user, setUser] = useState(null);
+  const [authError, setAuthError] =useState(null);
 
-  const [ loggedUser, setLoggedUser ] = useState(null)
-  const [ isAuthenticating, setIsAuthenticating ] = useState(true)
 
-  const authenticateUser = async () => {
-    // this function will find the token in localstorage, send it to the backend for decrypting, receive the payload and store the payload in the global state.
+const storeToken = (token) => {
 
-    const authToken = localStorage.getItem("authToken")
-    if (!authToken) {
-      setLoggedUser(null)
-      setIsAuthenticating(false)
-      return // if there is no token, don't call the backend
-    }
-
-    try {
-      
-      const response = await service.get("/auth/verify")
-
-      console.log("token valid", response.data)
-
-      setLoggedUser(response.data)
-      setIsAuthenticating(false)
-
-    } catch (error) {
-      console.log("token not valid", error)
-      setLoggedUser(null)
-      setIsAuthenticating(false)
-    }
-
-  }
-
-  const passedContext = {
-    loggedUser,
-    setLoggedUser,
-    authenticateUser
-  }
-
-  useEffect(() => {
-    authenticateUser()
-  }, [])
-
-  if (isAuthenticating) {
-    return <h2>...Authenticating</h2>
-  }
-
-  return (
-    <AuthContext.Provider value={passedContext}>
-      {props.children}
-    </AuthContext.Provider>
-  )
-
+  localStorage.setItem("authToken", token)
 }
 
-export {
+
+const authenticateUser = () => {
+
+  const storedToken = localStorage.getItem("authToken")
+
+  if (storedToken){
+    axios
+    .get(`${API_URL}/api/auth/verify`, {
+      headers: {Authorization: `Bearer ${storedToken}`},
+    })
+    .then((response) => {
+
+      const user = response.data;
+
+      setIsLoggedIn(true)
+      setIsLoading(false)
+      setUser(user)
+    })
+    .catch((error) =>{
+
+      if (error){
+        setAuthError(error.response.data.message)
+        return;
+      }
+
+      setIsLoggedIn(false)
+      setIsLoading(false)
+      setUser(null)
+    })
+ } else {
+      // If the token is not available
+      setIsLoggedIn(false);
+      setIsLoading(false);
+      setUser(null);
+    }
+
+
+  }
+
+  const removeToken = () => {
+    // logout
+    localStorage.removeItem("authToken");
+  };
+  
+
+  const logOutUser = () => {
+    removeToken();
+    authenticateUser();
+  };
+
+
+  useEffect(() => {
+    // Run the function after the initial render,
+    // after the components in the App render for the first time.
+    authenticateUser();
+  }, []);
+
+  return (
+    <AuthContext.Provider
+      value={{
+        isLoggedIn,
+        isLoading,
+        user,
+        storeToken,
+        authenticateUser,
+        logOutUser,
+        authError,
+      }}
+    >
+      {props.children}
+    </AuthContext.Provider>
+  );
+}
+
+   export {
   AuthContext,
   AuthWrapper
 }
