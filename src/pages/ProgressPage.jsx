@@ -12,10 +12,13 @@ function ProgressPage(){
 
     useEffect(() =>{
 
-
+const token = localStorage.getItem("authToken");
     axios
-    .get(  `${import.meta.env.VITE_API_URL}/api/workouts/`,
-    )
+    axios.get(`${import.meta.env.VITE_API_URL}/api/workouts/all`, {
+  headers: {
+    Authorization: `Bearer ${token}`,
+  },
+})
     
     .then((response) =>{
      setWorkoutData(response.data)

@@ -1,12 +1,10 @@
 .workouts-page {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.8fr);
+  display: flex;
+  flex-direction: column;
   gap: 1.5rem;
-  align-items: start;
 }
 
 .workouts-page > .page-heading {
-  grid-column: 1 / -1;
   margin-bottom: 0;
 }
 
@@ -16,9 +14,44 @@
   color: var(--text-muted);
 }
 
-.workouts-form {
+.workout-entry {
   display: grid;
-  gap: 0.65rem;
+  gap: 0.75rem;
+}
+
+.workout-entry__fields {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.workout-entry__fields label {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.workout-entry__fields input {
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 0.4rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 8px;
+  background: #fff;
+  color: #191e1a;
+}
+
+.workout-entry__fields input:focus {
+  border-color: var(--accent);
+  outline: 2px solid rgb(255 117 64 / 20%);
+}
+
+.shot-tracker {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.8fr);
+  gap: 1.5rem;
+  align-items: center;
   padding: 1.5rem;
   border: 1px solid var(--surface-border);
   border-radius: 14px;
@@ -26,55 +59,137 @@
   box-shadow: var(--card-shadow);
 }
 
-.workouts-form h2 {
+.shot-tracker__court h2 {
   margin: 0 0 0.5rem;
   font-size: 1.2rem;
 }
 
-.workouts-form label {
-  margin-top: 0.35rem;
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  font-weight: 650;
-}
-
-.workouts-form input {
-  width: 100%;
-  min-width: 0;
-  padding: 0.7rem 0.8rem;
-  border: 1px solid var(--surface-border);
-  border-radius: 8px;
-  background: #fff;
-  color: black;
-}
-
-.workouts-form input:focus {
-  border-color: var(--accent);
-  outline: 2px solid rgb(255 117 64 / 20%);
-}
-
-.workouts-form button {
-  margin-top: 0.6rem;
+.workout-entry__submit {
+  justify-self: start;
+  min-width: 10rem;
   padding: 0.8rem 1rem;
   border: 0;
   border-radius: 9px;
   background: var(--accent);
   color: #fff;
   font-weight: 700;
-  transition: background-color 150ms ease;
+  transition: background-color 150ms ease, opacity 150ms ease;
 }
 
-.workouts-form button:hover {
+.workout-entry__submit:hover:not(:disabled) {
   background: var(--accent-hover);
+}
+
+.workout-entry__submit:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.workout-entry__error {
+  margin: 0;
+  color: #ff9a9a;
+}
+
+.shot-tracker__prompt {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.shot-tracker__live {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.shot-mode-switch {
+  display: flex;
+  gap: 0.4rem;
+  width: fit-content;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 18%);
+}
+
+.shot-mode-switch__button {
+  min-height: 2rem;
+  padding: 0.35rem 0.85rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.shot-mode-switch__button--active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.shot-tracker__live > [hidden] {
+  display: none;
+}
+
+.shot-count-picker {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.shot-count-picker legend {
+  margin-bottom: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.shot-count-picker__options {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.shot-count-picker__button {
+  min-height: 2.5rem;
+  padding: 0.35rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-primary);
+  font-weight: 700;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.shot-count-picker__button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.shot-count-picker__button--active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.shot-count-picker__button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
 }
 
 .workouts-list {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: 1rem;
 }
 
 @media (max-width: 760px) {
-  .workouts-page {
+  .shot-tracker {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .shot-tracker {
+    padding: 1rem;
   }
 }
