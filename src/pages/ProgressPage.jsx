@@ -1,4 +1,3 @@
-import CircularPercentage from "../components/CircularPercentage"
 import HorizontalPercentage from "../components/HorizontalPercentage"
 import LinearPercentage from "../components/LinearPercentage"
 import "../style/ProgressPage.css"
@@ -31,14 +30,31 @@ const token = localStorage.getItem("authToken");
     })
 
 },[]);
-
-    const spots = [
-  { name: "Left Corner", percentage: 60 },
-  { name: "Left Wing", percentage: 50 },
-  { name: "Front", percentage: 70 },
-  { name: "Right Wing", percentage: 55 },
-  { name: "Right Corner", percentage: 65 }
+const spotFields = [
+  { name: "Left Corner", totalKey: "leftCornerTotal", madeKey: "leftCornerMade" },
+  { name: "Left Wing", totalKey: "leftWingTotal", madeKey: "leftWingMade" },
+  { name: "Front", totalKey: "frontTotal", madeKey: "frontMade" },
+  { name: "Right Wing", totalKey: "rightWingTotal", madeKey: "rightWingMade" },
+  { name: "Right Corner", totalKey: "rightCornerTotal", madeKey: "rightCornerMade" },
 ];
+
+const spots = spotFields.map(({ name, totalKey, madeKey }) => {
+  const totals = workoutData.reduce(
+    (result, workout) => ({
+      attempted: result.attempted + (Number(workout[totalKey]) || 0),
+      made: result.made + (Number(workout[madeKey]) || 0),
+    }),
+    { attempted: 0, made: 0 }
+  );
+
+  return {
+    name,
+    percentage:
+      totals.attempted > 0
+        ? Math.round((totals.made / totals.attempted) * 100)
+        : 0,
+  };
+});
 
 const sessions = [...workoutData]
   .filter((workout) => workout.createdAt)
@@ -66,7 +82,6 @@ const sessions = [...workoutData]
                 <h1>Your progress</h1>
             </header>
             
-<CircularPercentage percentage={60} />
 <HorizontalPercentage data= {spots} />
 <LinearPercentage data={sessions}/>
         </div>

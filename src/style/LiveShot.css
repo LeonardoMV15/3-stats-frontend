@@ -7,7 +7,6 @@
   padding: 1.25rem;
   border: 1px solid var(--surface-border);
   border-radius: 12px;
-  background: rgb(255 255 255 / 4%);
   text-align: center;
 }
 
@@ -50,11 +49,11 @@
 }
 
 .live-shot__button--made {
-  background: #27864a;
+  background: green;
 }
 
 .live-shot__button--missed {
-  background: #c64040;
+  background: red;
 }
 
 .live-shot__dots {
