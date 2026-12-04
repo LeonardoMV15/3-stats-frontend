@@ -1,13 +1,64 @@
 .workout-card {
+  position: relative;
   display: flex;
   min-width: 0;
   flex-direction: column;
   gap: 0.75rem;
-  padding: 1.25rem;
+  padding: 1.25rem 3.5rem 1.25rem 1.25rem;
   border: 1px solid var(--surface-border);
   border-radius: 14px;
   background: var(--surface);
   box-shadow: var(--card-shadow);
+}
+
+.workout-card__delete {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border: 1px solid var(--surface-border);
+  border-radius: 8px;
+  background: transparent;
+  color: #ff8b8b;
+  transition: background-color 150ms ease, color 150ms ease, opacity 150ms ease;
+}
+
+.workout-card__edit {
+  position: absolute;
+  top: 0.75rem;
+  right: 3.25rem;
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border: 1px solid var(--surface-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-primary);
+  transition: background-color 150ms ease, color 150ms ease, opacity 150ms ease;
+}
+
+.workout-card__edit:hover:not(:disabled) {
+  background: var(--accent);
+  color: #fff;
+}
+
+.workout-card__edit:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.workout-card__delete:hover:not(:disabled) {
+  background: #c64040;
+  color: #fff;
+}
+
+.workout-card__delete:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
 }
 
 .workout-card__title {
@@ -21,17 +72,78 @@
   line-height: 1.5;
 }
 
-.workout-card__duration {
+.workout-card__stats {
   display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  margin: 0.25rem 0 0;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--surface-border);
-  color: var(--text-muted);
-  font-size: 0.9rem;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.workout-card__duration strong {
+.workout-card__stats li {
+  display: flex;
+  gap: 0.25rem;
+  align-items: baseline;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+.workout-card__stats strong {
   color: var(--text-primary);
+  font-size: 0.75rem;
+}
+
+.workout-card__edit-form {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.workout-card__edit-form label {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.workout-card__edit-form input,
+.workout-card__edit-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 8px;
+  background: rgb(255 255 255 / 8%);
+  color: var(--text-primary);
+  resize: vertical;
+}
+
+.workout-card__edit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.workout-card__edit-actions button {
+  padding: 0.55rem 0.8rem;
+  border: 0;
+  border-radius: 7px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 650;
+}
+
+.workout-card__edit-actions button + button {
+  border: 1px solid var(--surface-border);
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.workout-card__error {
+  margin: 0;
+  color: #ff9a9a;
+  font-size: 0.85rem;
 }

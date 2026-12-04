@@ -24,7 +24,7 @@ function SideNavBar() {
                 <Link to="/social-media">Posts</Link>
             </nav>
             <div className="side-nav__profile">
-                <h2>Profile</h2>
+                <Link to="/profile">Profile</Link>
                    {isLoggedIn && (
         <button type="button" onClick={handleLogout}>
           Logout

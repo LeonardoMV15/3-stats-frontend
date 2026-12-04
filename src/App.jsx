@@ -9,6 +9,7 @@ import ProgressPage from "./pages/ProgressPage"
 import Leaderboard from "./pages/Leaderboard"
 import WorkoutSessions from "./pages/WorkoutSessions"
 import ForumPage from "./pages/ForumPage"
+import ProfilePage from "./pages/ProfilePage"
 import { AuthContext } from "./context/auth.context";
 import { useContext } from "react";
 
@@ -31,6 +32,7 @@ function App() {
         <Route path="/leaderboard" element={<Leaderboard/>}></Route>
         <Route path="/workoutsessions" element={<WorkoutSessions/>}></Route>
         <Route path="/social-media" element={<ForumPage/>}></Route>
+        <Route path="/profile" element={<ProfilePage/>}></Route>
 
       </Routes>
     </main>

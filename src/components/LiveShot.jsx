@@ -1,8 +1,9 @@
+import { TbArrowBackUp } from "react-icons/tb";
 import { useShots } from "../context/shots.context";
 import "../style/LiveShot.css";
 
 function LiveShot({ spotId, shotCount }) {
-  const { getSpotStats, recordLiveShot } = useShots();
+  const { getSpotStats, recordLiveShot, undoLastLiveShot } = useShots();
   const stats = getSpotStats(spotId);
   const dotCount = Math.max(shotCount, stats.attempted);
 
@@ -29,6 +30,16 @@ function LiveShot({ spotId, shotCount }) {
           onClick={() => recordLiveShot(spotId, "missed", shotCount)}
         >
           MISSED +1
+        </button>
+        <button
+          className="live-shot__button live-shot__button--undo"
+          type="button"
+          disabled={stats.liveResults.length === 0}
+          onClick={() => undoLastLiveShot(spotId)}
+          aria-label="Undo the last shot"
+          title="Undo the last shot"
+        >
+          <TbArrowBackUp aria-hidden="true" />
         </button>
       </div>
 

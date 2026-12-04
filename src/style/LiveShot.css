@@ -23,7 +23,7 @@
 
 .live-shot__actions {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
   width: 100%;
 }
@@ -54,6 +54,18 @@
 
 .live-shot__button--missed {
   background: red;
+}
+
+.live-shot__button--undo {
+  display: grid;
+  min-width: 3rem;
+  place-items: center;
+  background: #56615b;
+  font-size: 1.5rem;
+}
+
+.live-shot__button--undo:hover:not(:disabled) {
+  background: #414a45;
 }
 
 .live-shot__dots {

@@ -244,8 +244,23 @@ function WorkoutSessions() {
         {workoutData.map((workout, index) => (
           <WorkoutCard
             workout={workout}
-            index={index}
-            key={workout.id ?? index}
+            onDeleted={(deletedId) =>
+              setWorkoutData((previousWorkouts) =>
+                previousWorkouts.filter(
+                  (item) => (item._id ?? item.id) !== deletedId
+                )
+              )
+            }
+            onUpdated={(updatedId, updatedWorkout) =>
+              setWorkoutData((previousWorkouts) =>
+                previousWorkouts.map((item) =>
+                  (item._id ?? item.id) === updatedId
+                    ? { ...item, ...updatedWorkout }
+                    : item
+                )
+              )
+            }
+            key={workout._id ?? workout.id ?? index}
           />
         ))}
       </section>

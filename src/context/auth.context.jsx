@@ -17,6 +17,12 @@ const storeToken = (token) => {
   localStorage.setItem("authToken", token)
 }
 
+const updateUser = (userUpdates) => {
+  setUser((currentUser) =>
+    currentUser ? { ...currentUser, ...userUpdates } : currentUser
+  );
+};
+
 
 const authenticateUser = () => {
 
@@ -80,6 +86,7 @@ const authenticateUser = () => {
         isLoggedIn,
         isLoading,
         user,
+        updateUser,
         storeToken,
         authenticateUser,
         logOutUser,
