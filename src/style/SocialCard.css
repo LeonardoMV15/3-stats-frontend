@@ -1,0 +1,138 @@
+.social-card {
+  position: relative;
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 1.25rem 1.25rem 1rem;
+  border-radius: 12px;
+}
+
+.social-card h2 {
+  padding-right: 5rem;
+  overflow-wrap: anywhere;
+}
+
+.social-card__actions {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  gap: 0.4rem;
+}
+
+.social-card__actions button {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border: 1px solid var(--surface-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.social-card__actions button:first-child:hover:not(:disabled) {
+  background: var(--accent);
+  color: #fff;
+}
+
+.social-card__actions button:last-child {
+  color: #ff8b8b;
+}
+
+.social-card__actions button:last-child:hover:not(:disabled) {
+  background: #c64040;
+  color: #fff;
+}
+
+.social-card__actions button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+.social-card__text,
+.social-card__author {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.social-card__image,
+.social-card__image-preview {
+  display: block;
+  width: 70%;
+  margin-inline: auto;
+  max-height: 560px;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+.social-card__author {
+  font-size: 0.85rem;
+}
+
+.social-card__form {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.social-card__form label {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.social-card__form input:not([type="file"]),
+.social-card__form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 8px;
+  color: var(--text-primary);
+}
+
+.social-card__form textarea {
+  resize: vertical;
+}
+
+.social-card__form input[type="file"] {
+  max-width: 100%;
+  color: var(--text-muted);
+}
+
+.social-card__form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.social-card__form-actions button {
+  padding: 0.6rem 0.9rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+.social-card__form-actions button + button {
+  border: 1px solid var(--surface-border);
+  background: transparent;
+}
+
+.social-card__form-actions button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.social-card__error {
+  margin: 0;
+  color: #ff9a9a;
+  font-size: 0.9rem;
+}
+
+.social-card + .social-card {
+  border-top: 1px solid rgb(255 255 255 / 14%);
+}
